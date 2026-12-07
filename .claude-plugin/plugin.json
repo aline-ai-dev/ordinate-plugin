@@ -1,0 +1,18 @@
+{
+  "name": "ordinate",
+  "displayName": "Ordinate",
+  "version": "0.1.2",
+  "description": "Answer questions over your Ordinate projects' documents, email, drawings and schedules, with citations. All tools are read-only.",
+  "author": {
+    "name": "Aline AI Pte Ltd",
+    "url": "https://ordinate.app"
+  },
+  "homepage": "https://ordinate.app",
+  "supportUrl": "https://ordinate.app/support",
+  "privacyPolicyUrl": "https://ordinate.app/privacy",
+  "termsOfServiceUrl": "https://ordinate.app/terms",
+  "repository": "https://github.com/aline-ai-dev/ordinate-plugin",
+  "license": "MIT",
+  "keywords": ["ordinate", "projects", "documents", "email", "drawings", "schedule"],
+  "icon": "./assets/icon-light.png"
+}
