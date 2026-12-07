@@ -23,7 +23,7 @@ Reason: the user connected Ordinate expecting read access. Acting in Ordinate by
 
 ### 1. Pick the project
 
-Call `listProjects` and match the user's wording to one project. If two projects could match, ask which one, because answering from the wrong project is worse than a short delay. If the list is empty, say so and pass on any note the tool returns.
+Call `listProjects` and match the user's wording to one project. If two projects could match, ask which one, because answering from the wrong project is worse than a short delay. If the list is empty, say so and repeat any note the tool returns.
 
 ### 2. Read the project context first
 

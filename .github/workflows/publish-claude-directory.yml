@@ -1,0 +1,51 @@
+name: publish-claude-directory
+
+# The Claude plugin directory scan reads the whole repository, not only the
+# plugin folder, and refuses scripts, package files and CI files from
+# organizations that are not Verified. This workflow copies plugin/ from the
+# release branch to the root of the claude-directory branch, which holds
+# nothing else. The directory submission follows claude-directory with the
+# plugin path set to the repository root.
+on:
+  push:
+    branches:
+      - release
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-claude-directory
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci --prefix scripts
+      - run: npm i -g @anthropic-ai/claude-code
+      - run: claude plugin validate plugin
+      - run: node scripts/check-package.mjs
+      - name: Commit plugin/ to claude-directory when it changed
+        run: |
+          tree="$(git rev-parse HEAD:plugin)"
+          parent_args=()
+          if git fetch origin claude-directory 2>/dev/null; then
+            if [ "$(git rev-parse FETCH_HEAD^{tree})" = "$tree" ]; then
+              echo "claude-directory already matches plugin/."
+              exit 0
+            fi
+            parent_args=(-p FETCH_HEAD)
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit="$(git commit-tree "$tree" "${parent_args[@]}" -m "Publish plugin/ from ordinate-plugin@${GITHUB_SHA::7}")"
+          git push origin "$commit:refs/heads/claude-directory"
