@@ -3,9 +3,9 @@ name: publish-claude-directory
 # The Claude plugin directory scan reads the whole repository, not only the
 # plugin folder, and refuses scripts, package files and CI files from
 # organizations that are not Verified. This workflow copies plugin/ from the
-# release branch to the root of the claude-directory branch, which holds
-# nothing else. The directory submission follows claude-directory with the
-# plugin path set to the repository root.
+# release branch to the claude-directory branch, which holds plugin/ and
+# nothing else. The directory submission follows claude-directory; its plugin
+# folder stays plugin/, because the portal can't change a submission's folder.
 on:
   push:
     branches:
@@ -36,7 +36,7 @@ jobs:
       - run: node scripts/check-package.mjs
       - name: Commit plugin/ to claude-directory when it changed
         run: |
-          tree="$(git rev-parse HEAD:plugin)"
+          tree="$(printf '040000 tree %s\tplugin\n' "$(git rev-parse HEAD:plugin)" | git mktree)"
           parent_args=()
           if git fetch origin claude-directory 2>/dev/null; then
             if [ "$(git rev-parse FETCH_HEAD^{tree})" = "$tree" ]; then

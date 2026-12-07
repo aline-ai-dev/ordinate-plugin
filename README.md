@@ -4,7 +4,7 @@ Source for the Ordinate plugin for Claude, ChatGPT and Codex. The plugin itself 
 
 ## Layout
 
-- `plugin/`: the plugin package. It holds only Markdown, JSON, PNG and `LICENSE`: the Claude plugin directory refuses scripts, package-manager files and CI files from organizations that are not Verified. The directory scan reads the whole repository, not only the plugin folder, so the submission follows the `claude-directory` branch (see Branches), not this one.
+- `plugin/`: the plugin package. It holds only Markdown, JSON, PNG and `LICENSE`: the Claude plugin directory refuses scripts, package-manager files and CI files from organizations that are not Verified. The directory scan reads the whole repository, not only the plugin folder, so the submission follows the `claude-directory` branch (see Branches), not `release`.
 - `scripts/`: checks, the OpenAI ZIP build and the staging render. Not part of the plugin.
 - `.github/workflows/`: CI.
 
@@ -28,7 +28,7 @@ The check dependencies live in `scripts/package.json`, not in `plugin/`: a `pack
 
 - `main`: development. Every push renders an `ordinate-staging` copy that points at the staging MCP server and pushes it to the private `aline-ai-dev/ordinate-plugin-internal` marketplace (`.github/workflows/render-staging.yml`). Try changes there first.
 - `release`: the public package. Promote a tested `main` by fast-forwarding `release` to it: `git push origin main:release`. Each push to `release` runs `.github/workflows/publish-claude-directory.yml`.
-- `claude-directory`: written only by `publish-claude-directory.yml`. It holds the contents of `release:plugin/` at its root and nothing else. The Claude plugin directory submission follows this branch, with the plugin path set to the repository root. Do not commit to it by hand.
+- `claude-directory`: written only by `publish-claude-directory.yml`. It holds `release:plugin/` as `plugin/` and nothing else. The Claude plugin directory submission follows this branch (Settings → Tracked branch or tag), with the plugin folder `plugin`. Do not commit to it by hand.
 
 ## License
 
