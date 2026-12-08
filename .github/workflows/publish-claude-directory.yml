@@ -6,6 +6,9 @@ name: publish-claude-directory
 # release branch to the claude-directory branch, which holds plugin/ and
 # nothing else. The directory submission follows claude-directory; its plugin
 # folder stays plugin/, because the portal can't change a submission's folder.
+# The OpenAI-only files (plugin.json, mcp.json, the dark icon) are left out:
+# Claude Code does not read them, and the directory refuses files that are not
+# where Claude Code reads them.
 on:
   push:
     branches:
@@ -36,7 +39,12 @@ jobs:
       - run: node scripts/check-package.mjs
       - name: Commit plugin/ to claude-directory when it changed
         run: |
-          tree="$(printf '040000 tree %s\tplugin\n' "$(git rev-parse HEAD:plugin)" | git mktree)"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/claude-directory.index"
+          rm -f "$GIT_INDEX_FILE"
+          git read-tree --prefix=plugin/ HEAD:plugin
+          git rm --cached --quiet plugin/plugin.json plugin/mcp.json plugin/assets/icon-dark.png
+          tree="$(git write-tree)"
+          unset GIT_INDEX_FILE
           parent_args=()
           if git fetch origin claude-directory 2>/dev/null; then
             if [ "$(git rev-parse FETCH_HEAD^{tree})" = "$tree" ]; then

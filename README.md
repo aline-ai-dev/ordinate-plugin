@@ -28,7 +28,7 @@ The check dependencies live in `scripts/package.json`, not in `plugin/`: a `pack
 
 - `main`: development. Every push renders an `ordinate-staging` copy that points at the staging MCP server and pushes it to the private `aline-ai-dev/ordinate-plugin-internal` marketplace (`.github/workflows/render-staging.yml`). Try changes there first.
 - `release`: the public package. Promote a tested `main` by fast-forwarding `release` to it: `git push origin main:release`. Each push to `release` runs `.github/workflows/publish-claude-directory.yml`.
-- `claude-directory`: written only by `publish-claude-directory.yml`. It holds `release:plugin/` as `plugin/` and nothing else. The Claude plugin directory submission follows this branch (Settings → Tracked branch or tag), with the plugin folder `plugin`. Do not commit to it by hand.
+- `claude-directory`: written only by `publish-claude-directory.yml`. It holds `release:plugin/` as `plugin/`, without the OpenAI-only files (`plugin.json`, `mcp.json`, `assets/icon-dark.png`), and nothing else. The Claude plugin directory submission follows this branch (Settings → Tracked branch or tag), with the plugin folder `plugin`. Do not commit to it by hand.
 
 ## License
 
